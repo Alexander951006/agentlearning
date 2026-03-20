@@ -1,0 +1,71 @@
+﻿
+============================================================
+  LangGraph Supervisor 妯″紡 鈥?鍙嶆€濅笌杈╄鏈哄埗
+  (璺敱鐢?LLM 鍐崇瓥锛孭ydantic 淇濊瘉鏍煎紡)
+============================================================
+
+鐢ㄦ埛闇€姹? 鎴戞兂涔扮偣鎴戣€佸﹩鏈€鐖辩殑閭ｅ彧鑲＄エ锛屽氨涔?00鑲″惂銆?
+
+--- [Supervisor] 鎬濊€冧腑... ---
+[Supervisor 闄嶇骇]: 缁撴瀯鍖栬緭鍑哄け璐?(1 validation error for RouterDecision
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='<think>\n鐢ㄦ埛璇存兂涔?..>\n</minimax:tool_call>', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid)锛屽皾璇曞叧閿瘝鍖归厤...
+
+--- [鐮旂┒鍛榏 鎬濊€冧腑... ---
+[鐮旂┒鍛榏: <think>
+鐢ㄦ埛鎯充拱浠栬€佸﹩鏈€鐖辩殑閭ｅ彧鑲＄エ锛岄渶瑕佹壘鍑烘槸鍝彧鑲＄エ銆傛垜闇€瑕佹煡鐪嬩箣鍓嶄繚瀛樼殑鐢ㄦ埛璁板繂锛岀湅鐪嬫湁娌℃湁鍏充簬浠栬€佸﹩鍋忓ソ鎴栦粬鑰佸﹩鏈€鐖辫偂绁ㄧ殑淇℃伅銆?
+
+璁╂垜璋冪敤 read_all_facts_tool 鏉ユ煡鐪嬩繚瀛樼殑璁板繂銆?
+</think>
+
+
+...
+
+--- [鐮旂┒鍛榏 鎬濊€冧腑... ---
+[鐮旂┒鍛榏: <think>
+鏍规嵁璁板繂锛岀敤鎴疯€佸﹩鏈€鐖辩殑閭ｅ彧鑲＄エ鏄寘鍙帮紝鑲＄エ浠ｇ爜鏄?00519銆傜敤鎴锋兂涔?00鑲★紝浣嗘垜闇€瑕佸厛鑾峰彇褰撳墠鐨勮偂浠蜂俊鎭墠鑳界粰鐢ㄦ埛鎻愪緵瀹屾暣鐨勮喘涔颁俊鎭€?
+
+璁╂垜璋冪敤 stock_price_tool 鑾峰彇鑼呭彴鐨勫綋鍓嶄环鏍笺€?
+</think>
+
+
+...
+
+--- [鐮旂┒鍛榏 鎬濊€冧腑... ---
+[鐮旂┒鍛榏: <think>
+鐜板湪鎴戞湁浜嗘墍鏈夐渶瑕佺殑淇℃伅锛?
+1. 鐢ㄦ埛鑰佸﹩鏈€鐖辩殑鑲＄エ鏄寘鍙帮紙600519锛?
+2. 褰撳墠鑲′环鏄?10鍏?
+3. 鐢ㄦ埛鎯充拱100鑲?
+
+杩欐牱鎬诲叡闇€瑕?10鍏?脳 100鑲?= 11,000鍏?
+
+鎴戝簲璇ユ妸杩欎釜淇℃伅绠€娲佸湴鍛婄煡鐢ㄦ埛銆?
+</think>
+
+鎮ㄨ€佸﹩鏈€鐖辩殑鏄?*璐靛窞鑼呭彴锛?00519锛?*锛屽綋鍓嶈偂浠蜂负**110鍏?鑲?*銆?
+
+璐拱100鑲￠渶瑕佽祫閲戯細**110鍏?脳 100 = 11,0...
+
+--- [Supervisor] 鎬濊€冧腑... ---
+[Supervisor 闄嶇骇]: 缁撴瀯鍖栬緭鍑哄け璐?(1 validation error for RouterDecision
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='<think>\n鐢ㄦ埛琛ㄧず鎯?..>\n</minimax:tool_call>', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid)锛屽皾璇曞叧閿瘝鍖归厤...
+
+--- [浜ゆ槗鍛榏 鎬濊€冧腑... ---
+[浜ゆ槗鍛榏: <think>
+鎴戝凡缁忚幏鍙栦簡鐢ㄦ埛闇€瑕佺殑淇℃伅銆傝寘鍙拌偂绁ㄤ唬鐮?00519锛屽綋鍓嶈偂浠?10鍏冿紝鐢ㄦ埛鎯充拱100鑲°€傛垜宸茬粡瀹屾暣鍛婄煡浜嗙敤鎴疯繖浜涗俊鎭€?
+
+鐜板湪鎴戦渶瑕佺瓑寰呯敤鎴风殑涓嬩竴姝ユ寚绀恒€傜敤鎴峰彲鑳界‘璁よ喘涔版垨鑰呮湁鍏朵粬闂銆傛垜搴旇绛夊緟鐢ㄦ埛鍥炲锛岀劧鍚庡啀鍐冲畾涓嬩竴姝ユ搷浣溿€?
+
+鎴戜笉鑳界洿鎺ヨ皟鐢ㄤ拱鍏ュ伐鍏凤紝鍥犱负鐢ㄦ埛杩樻病鏈夋槑纭‘璁よ涔板叆銆傛牴鎹伐浣滄祦绋嬶紝鎴戝簲璇ョ瓑寰呯敤鎴风殑纭鎴栬繘涓€姝ョ殑鎸囩ず銆?
+</think>
+
+璇烽棶瑕佷负鎮ㄦ墽琛屼拱鍏ユ搷浣滃悧锛?..
+
+--- [Supervisor] 鎬濊€冧腑... ---
+[Supervisor 闄嶇骇]: 缁撴瀯鍖栬緭鍑哄け璐?(1 validation error for RouterDecision
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='<think>\n鐢ㄦ埛琛ㄧず鎯?..>\n</minimax:tool_call>', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid)锛屽皾璇曞叧閿瘝鍖归厤...
+
+=== 浠诲姟鍏ㄩ儴瀹屾垚 ===
